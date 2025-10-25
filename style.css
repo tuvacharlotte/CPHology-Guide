@@ -1,0 +1,433 @@
+:root {
+  --sand-base: #FCF7EF;
+  --ink-black: #1A1A1A;
+  --muted-clay: #C97E63;
+  --cool-stone: #E4DDD4;
+  --nordic-blue: #44697D;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Playfair Display', serif; /* redaksjonell vibe */
+  background-color: var(--sand-base);
+  color: var(--ink-black);
+}
+
+/* GENERAL PAGE LAYOUT */
+/* Standard padding for alle seksjoner */
+.content {
+  text-align: center;
+  padding: 80px 20px; /* Økt padding for å skille seksjonene bedre */
+}
+
+/* Container for å sentrere innholdet og sette maksbredde (Moderne Design) */
+.container {
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 0 20px; /* Padding på sidene */
+}
+
+.content .container {
+    /* Sikrer at tekstinnholdet inne i en sentrert seksjon får riktig padding */
+    padding: 0;
+}
+
+.content h1 {
+  font-size: 2.5rem; /* Gjort titler litt større for sterkere effekt */
+  color: var(--ink-black);
+  margin-bottom: 0.5rem;
+}
+
+.content h2 {
+  font-style: italic;
+  color: var(--nordic-blue);
+  margin-bottom: 1.5rem;
+}
+
+.content p {
+  color: #444;
+  line-height: 1.7;
+  max-width: 800px;
+  margin: 0 auto 1rem auto;
+}
+
+/* CTA BUTTONS */
+.cta {
+  display: inline-block; /* Gjør at padding/margin fungerer som forventet */
+  position: relative;
+  background: var(--muted-clay);
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none; /* Viktig for <a>-tagger brukt som knapper */
+  transition: background 0.3s ease;
+  margin-top: 15px;
+}
+
+.cta:hover {
+  background: var(--nordic-blue);
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 60px; /* Redusert toppen litt */
+  background-color: var(--sand-base);
+  border-bottom: 1px solid var(--cool-stone);
+  position: relative;
+  z-index: 20;
+}
+
+.logo img {
+  height: 80px; /* Litt mindre logo */
+  width: auto;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.05);
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px; /* Økt gap mellom lenker */
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--ink-black);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--muted-clay);
+}
+
+/* BURGER (Mobil) */
+.burger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  padding-left: 0; /* Fjerner padding her, håndteres av flex layout */
+}
+
+.burger span {
+  width: 25px;
+  height: 3px;
+  background: var(--ink-black);
+  transition: 0.3s;
+}
+
+/* HERO (Hjemmeside) */
+.hero {
+  position: relative;
+  background: url('images/hygge.png') center/cover no-repeat;
+  text-align: center;
+  padding: 160px 0; /* Mer plass på forsiden */
+  color: #fff;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.hero-text h1 {
+    font-size: 3.5rem; /* Større tittel på hero */
+    color: #fff;
+    margin-bottom: 15px;
+}
+.hero-text p {
+    color: #fff;
+    font-size: 1.1rem;
+    max-width: 600px;
+}
+
+/* HERO FOR UNDERSIDER (Mindre og renere) */
+.hero-small {
+    background-color: var(--cool-stone);
+    padding: 100px 0;
+    text-align: center;
+    color: var(--ink-black);
+    border-bottom: 1px solid var(--cool-stone);
+}
+.hero-small h1 {
+    font-size: 3rem;
+}
+.hero-small h2 {
+    font-size: 1.5rem;
+}
+
+
+/* ABOUT / FOOTER SECTION (Beholdt den gode stilen) */
+.about-footer {
+  background-color: var(--cool-stone);
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.about-footer h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.about-footer h2 {
+  font-style: italic;
+  font-weight: normal;
+  color: var(--nordic-blue);
+  margin-bottom: 1.5rem;
+}
+
+.about-footer p {
+  max-width: 700px;
+  margin: 0 auto 1rem auto;
+  color: #333;
+  line-height: 1.6;
+}
+
+.about-footer .tagline {
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 2rem;
+  color: var(--muted-clay);
+}
+
+/* NY STYLING FOR TEASERS PÅ INDEX.HTML */
+.neighbourhood-teaser,
+.restaurant-teaser {
+    padding: 100px 20px;
+    background-color: #fff; /* Hvit bakgrunn for å bryte med fargene */
+    border-top: 1px solid var(--cool-stone);
+    border-bottom: 1px solid var(--cool-stone);
+}
+.restaurant-teaser img {
+    max-width: 600px;
+    width: 90%;
+    height: auto;
+    margin: 20px auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+
+/* RESTAURANT SPOTLIGHT (FOR food-and-vibe.html) */
+.restaurant-spotlight {
+    padding: 0; /* Tar kontroll over padding via containeren */
+    background-color: #fff; 
+}
+
+.restaurant-spotlight .container {
+    display: flex;
+    flex-direction: row; /* Tekst og bilde ved siden av hverandre */
+    gap: 40px; 
+    align-items: center; 
+    padding: 80px 20px; 
+    text-align: left; /* Justerer tekst til venstre i denne seksjonen */
+}
+
+.restaurant-spotlight .text-content {
+    flex: 1; 
+}
+.restaurant-spotlight .image-content {
+    flex: 1;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); 
+    border-radius: 8px; 
+    overflow: hidden;
+}
+.restaurant-spotlight img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.3s ease-in-out;
+}
+.restaurant-spotlight img:hover {
+    transform: scale(1.02);
+}
+.restaurant-spotlight ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin-bottom: 1rem;
+}
+
+
+/* RESPONSIVE ADJUSTMENTS */
+@media (max-width: 1024px) {
+    .hero {
+        padding: 120px 0;
+    }
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+    header {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: var(--sand-base);
+    position: absolute;
+    top: 100px; /* Justert for å være under logo/header */
+    right: 30px;
+    padding: 20px;
+    border: 1px solid var(--cool-stone);
+    width: 200px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--cool-stone);
+  }
+
+  .burger {
+    display: flex;
+    padding-left: 0;
+  }
+
+  .hero {
+      padding: 100px 0;
+  }
+  
+  /* RESTAURANT SPOTLIGHT RESPONSIVE */
+  .restaurant-spotlight .container {
+      flex-direction: column; /* Stabler tekst over bilde på mobil */
+  }
+  .restaurant-spotlight .image-content {
+    order: -1; /* Flytter bildet øverst */
+    margin-bottom: 20px;
+  }
+  .restaurant-spotlight .text-content {
+      text-align: center; /* Sentrerer tekst når den stables */
+  }
+  .restaurant-spotlight .text-content p, .restaurant-spotlight ul {
+      margin-left: auto;
+      margin-right: auto;
+  }
+}
+
+/* BURGER ANIMATION */
+.burger.active span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+.burger.active span:nth-child(2) {
+  opacity: 0;
+}
+.burger.active span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Global Smooth Scroll (allerede i HTML, men bra å ha her også hvis det er en CSS-only løsning) */
+html {
+  scroll-behavior: smooth;
+}/* STORIES / BLOG STYLING */
+
+.stories-grid-section .container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.stories-grid-section p {
+    max-width: 900px;
+    margin-bottom: 30px;
+}
+
+.story-card {
+    background-color: #fff;
+    border: 1px solid var(--cool-stone);
+    border-radius: 12px;
+    overflow: hidden;
+    text-align: left;
+    display: flex;
+    transition: box-shadow 0.3s ease;
+}
+
+.story-card:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+.story-card img {
+    width: 350px; /* Gir kortet en fast bredde for et rent look */
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-content .category {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--muted-clay);
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.card-content h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    line-height: 1.3;
+}
+
+.card-content p {
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+.cta-small {
+    background: var(--nordic-blue);
+    color: #fff;
+    padding: 8px 15px;
+    text-decoration: none;
+    border-radius: 4px;
+    align-self: flex-start; /* Justerer knappen til venstre */
+    transition: background 0.3s ease;
+}
+
+.cta-small:hover {
+    background: var(--muted-clay);
+}
+
+
+/* RESPONSIVE FOR STORIES GRID */
+@media (max-width: 1000px) {
+    .story-card {
+        flex-direction: column;
+    }
+    .story-card img {
+        width: 100%; /* Full bredde på bilde på mindre skjermer */
+        height: 250px;
+    }
+}
+
+/* Justering av standard h1/h2 på denne siden */
+#stories-header h1 {
+    font-size: 3rem;
+}
